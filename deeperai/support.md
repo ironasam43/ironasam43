@@ -7,16 +7,28 @@
 
 app: DeeperAI
 platforms: macOS 14+, iOS/iPadOS 17+
-current_version: 1.5.0 (App Store) / 2.0.0 (in development)
-last_updated: 2026-08-13
+current_version: 2.3.2 (App Store); 2.4.0 coming as the next update
+last_updated: 2026-12-12
 
 <!-- VERSION NOTE FOR THE ASSISTANT:
-     This document is fetched at runtime by shipping builds as well as development builds.
-     Always honor the `affects:` field of each entry before presenting it as fact.
+     This document is fetched at runtime by every shipping build, including older ones.
+     How to tell the user's version:
+       - From v2.4.0, the app adds a line "Current app: DeeperAI <version> (build <number>), <OS>"
+         right before this document. If that line is present, answer for that version.
+       - If that line is ABSENT, the user is on v2.3.x or earlier. Answer from BEH-006 first,
+         and use v2.4.0+ entries only for what they say is unchanged (all-versions entries etc.).
+         Do not tell such users about the 7-day trial or the free One-time rights as if they
+         already had them; those arrive with the v2.4.0 update.
      Key version boundaries:
-       - Keyless CLI mode (local CLI execution, no API key) : v2.0.0+, macOS only. Not present in v1.5.0.
-       - Monthly / One-time plans and the 25,000-token free trial allowance : v1.5.0+.
-       - Launch campaign (auto-granted API key) : ENDED on 2026-07-01. Never present it as available. -->
+       - 2026-12-08 (all versions): the API key the app used to supply was disabled.
+                 The Monthly plan and token packs stopped being sold. On v2.3.x and earlier,
+                 anything that relied on the supplied key no longer works (see BEH-006).
+       - v2.4.0: the app no longer supplies an API key. Plans are Free (7-day AI trial) and
+                 One-time purchase only. Everyone can enter their own Anthropic API key.
+                 Former Monthly / token pack buyers get One-time rights free (FAQ-008).
+       - Keyless CLI mode (local CLI execution, no API key): v2.0.0+, macOS only.
+       - Launch campaign (auto-granted API key): ENDED on 2026-07-01. Never present it as available.
+     Never state prices. Prices are shown on the in-app purchase screen and the App Store. -->
 
 ---
 
@@ -66,26 +78,30 @@ en:
 
 ### FAQ-001: How to Set / Change the API Key
 
-affects: v1.5.0+
+affects: v2.4.0+
 ja:
   q: APIキーはどこで設定しますか？ / AI 機能を使うには何が必要ですか？
   a: |
-    AI 機能の実行方式は2つある。
-    1. Anthropic API Key 方式（既定・macOS / iOS 共通）: 設定 > 「AI 実行モード」で「Anthropic API Key」を選び、Anthropic の APIキーを入力する。キーは Keychain に保存される。
-       設定画面の開き方 — macOS: メニューバー > DeeperAI > 設定。iOS: サイドバー下部の設定アイコン。
-       月額プランを利用中の場合はキーの入力は不要（アプリ側で用意したキーが自動で使われる）。
-    2. Keyless CLI 方式（macOS のみ・v2.0.0 以降）: ローカルにインストールした CLI ツール（Claude Code 等）経由で実行するため、APIキーは不要。設定 > 「AI 実行モード」で「Keyless CLI」を選ぶ。事前準備が必要なので SETUP-001 / FAQ-006 を参照。
-    注意: ローンチキャンペーンによる提供APIキーの自動付与は 2026-07-01 に終了している。現在は上記いずれかの方式が必要（BEH-003 参照）。
+    AI 機能は、ユーザー自身が用意したもので動く。アプリが APIキーを用意することはない（v2.4.0 で終了。FAQ-008 参照）。方式は2つ。
+    1. Anthropic API Key 方式（macOS / iOS 共通）: ご自分の Anthropic の APIキーを設定画面のキー欄に入れる。キーは端末のキーチェーンにだけ保存され、DeeperAI のサーバーへは送られない。
+       キー欄の場所 — macOS: メニューバー > DeeperAI > 設定 >「AI 設定」タブの「AI 実行モード」で「Anthropic API Key」を選ぶとキー欄がある。iOS: 設定 >「AI 設定」の API キー欄。
+       キー欄はどのプランでも常に表示される。
+       キーの作り方は FAQ-007 を参照。
+    2. Keyless CLI 方式（macOS のみ）: Mac にインストールした CLI ツール（Claude Code 等）経由で動かすため、APIキーは不要。設定 >「AI 設定」タブの「AI 実行モード」で「Keyless CLI」を選ぶ。事前準備が必要なので SETUP-001 / FAQ-006 を参照。
+    どちらの方式も、無料で使えるのはお試し期間（7 日）のあいだだけ。その後も使うには買い切り版の購入が必要（BEH-004 / BEH-005）。
+    「API キーが無効です」と表示されたら、キー欄のキーを入れ直す。Claude Console でキーが削除・無効化されていないか、クレジットが残っているかも確認する。
 
 en:
   q: Where do I set or change the API key? / What do I need to use AI features?
   a: |
-    There are two AI execution modes:
-    1. Anthropic API Key mode (default; macOS and iOS): Open Settings > "AI Execution Mode", choose "Anthropic API Key", and enter your Anthropic API key. The key is stored in the Keychain.
-       Opening Settings — macOS: menu bar > DeeperAI > Settings. iOS: settings icon at the bottom of the sidebar.
-       If you are on the Monthly plan, no key entry is needed (the app supplies one automatically).
-    2. Keyless CLI mode (macOS only; v2.0.0+): Runs through a CLI tool installed on your Mac (e.g. Claude Code), so no API key is required. Choose "Keyless CLI" under Settings > "AI Execution Mode". Setup is required first — see SETUP-001 / FAQ-006.
-    Note: The launch campaign that auto-granted a provided API key ended on 2026-07-01. One of the two modes above is now required (see BEH-003).
+    AI features run on something you provide yourself. The app no longer supplies an API key (ended in v2.4.0; see FAQ-008). There are two modes:
+    1. Anthropic API Key mode (macOS and iOS): Enter your own Anthropic API key in the key field in Settings. The key is stored only in this device's Keychain and is never sent to DeeperAI's servers.
+       Where the key field is — macOS: menu bar > DeeperAI > Settings > "AI Settings" tab > "AI Execution Mode"; choose "Anthropic API Key" and the key field appears. iOS: Settings > "AI Settings" > API Key field.
+       The key field is always shown, whatever your plan.
+       For how to create a key, see FAQ-007.
+    2. Keyless CLI mode (macOS only): Runs through a CLI tool installed on your Mac (e.g. Claude Code), so no API key is required. Choose "Keyless CLI" under Settings > "AI Settings" tab > "AI Execution Mode". Setup is required first — see SETUP-001 / FAQ-006.
+    In either mode, free use is limited to the trial period (7 days). After that, the One-time purchase is required (BEH-004 / BEH-005).
+    If the app says the API key is invalid, re-enter the key. Also check in the Claude Console that the key has not been deleted or disabled and that you still have credit.
 
 ---
 
@@ -131,46 +147,44 @@ en:
 
 ### FAQ-004: Chat Does Not Work / Returns an Error
 
-affects: v1.5.0+
+affects: v2.4.0+
 ja:
   q: チャットを送信してもエラーが返る / 反応がない。
   a: |
-    まず 設定 > 「AI 実行モード」でどちらの方式を使っているかを確認し、方式ごとの手順に進む。
+    まず 設定 >「AI 実行モード」でどちらの方式を使っているかを確認し、方式ごとの手順に進む（iOS は API Key 方式のみ）。
 
     【共通】
     1. インターネット接続を確認する。
-    2. 設定画面でトークン使用量を確認する。上限に達していると「利用上限に達しました」と表示される（BEH-004 参照）。
+    2. お試し期間が終わっていないか確認する（BEH-005）。終わっていると「AI のお試し期間が終わりました」という主旨の案内が出て、どちらの方式でも AI は使えない。続けるには買い切り版を購入する（購入方法は BEH-004）。購入すると、選択中の方式のままで使えるようになる。
     3. それでも解決しない場合はアプリを再起動する。
 
     【Anthropic API Key 方式】
-    4. APIキーが設定されているか確認する（FAQ-001 参照）。
-    5. Anthropic 側の残高・レート制限を確認する。
+    4. キー欄にキーが入っているか確認する（FAQ-001）。「API キーが無効です」と出る場合はキーを入れ直す。
+    5. Claude Console でクレジットが残っているか、利用上限・レート制限に達していないかを確認する。API の利用は前払いで、クレジットが無いと AI は動かない。
 
-    【Keyless CLI 方式（macOS・v2.0.0 以降）】
-    4. 設定 > 「ローカルCLI連携（keyless）」の状態が「設置済み」になっているか確認する。「未設置」「要再設置」なら「設置…」を押す。
-    5. 設定 > 「CLIエンジン」で選んだエンジンに「（未インストール）」が付いていないか確認する。付いている場合は CLI 本体を入れてから「再検出」を押す（SETUP-001 参照）。
-    6. お試し期間が終了していないか確認する（BEH-005 参照）。終了している場合は「Keyless CLI 方式のお試し期間が終了しています」という主旨の案内が表示され、月額プラン／買い切りプランへの登録か、APIキー方式への切り替えが必要になる。
-    7. ターミナルで `claude doctor` を実行し、CLI 側の状態を確認する。
+    【Keyless CLI 方式（macOS のみ）】
+    4. 設定 >「ローカルCLI連携（keyless）」の状態が「設置済み」になっているか確認する。「未設置」「要再設置」なら「設置…」を押す。
+    5. 設定 >「CLIエンジン」で選んだエンジンに「（未インストール）」が付いていないか確認する。付いている場合は CLI 本体を入れてから「再検出」を押す（SETUP-001）。
+    6. ターミナルで `claude doctor` を実行し、CLI 側の状態を確認する。
 
 en:
   q: Chat returns an error or does not respond.
   a: |
-    First check which mode is in use under Settings > "AI Execution Mode", then follow the matching steps.
+    First check which mode is in use under Settings > "AI Execution Mode", then follow the matching steps (iOS has API Key mode only).
 
     [Both modes]
     1. Check your internet connection.
-    2. Check token usage in Settings. If a limit is reached, "Usage limit reached" is shown (see BEH-004).
+    2. Check whether the trial period has ended (BEH-005). If it has, the app says the AI trial has ended, and AI does not work in either mode. To continue, buy the One-time purchase (how to buy: BEH-004). After purchase, AI works again in the mode you already selected.
     3. If the issue persists, restart the app.
 
     [Anthropic API Key mode]
-    4. Verify the API key is set (see FAQ-001).
-    5. Check your Anthropic account balance and rate limits.
+    4. Check that a key is in the key field (FAQ-001). If the app says the API key is invalid, re-enter it.
+    5. In the Claude Console, check that you still have credit and have not hit a spending limit or rate limit. API usage is prepaid; with no credit, AI does not run.
 
-    [Keyless CLI mode (macOS, v2.0.0+)]
+    [Keyless CLI mode (macOS only)]
     4. In Settings > "Local CLI Integration (keyless)", confirm the status reads "Installed". If it reads "Not installed" or "Reinstall required", press "Install…".
-    5. In Settings > "CLI Engine", check whether the selected engine is marked " (not installed)". If so, install the CLI itself and then press "Re-detect" (see SETUP-001).
-    6. Check whether the trial period has ended (see BEH-005). If it has, the app explains that the Keyless CLI trial has expired; you will need a Monthly or One-time plan, or you must switch to API Key mode.
-    7. Run `claude doctor` in Terminal to inspect the CLI side.
+    5. In Settings > "CLI Engine", check whether the selected engine is marked " (not installed)". If so, install the CLI itself and then press "Re-detect" (SETUP-001).
+    6. Run `claude doctor` in Terminal to inspect the CLI side.
 
 ---
 
@@ -195,7 +209,7 @@ en:
 
 ### FAQ-006: What Is Keyless CLI Mode?
 
-affects: v2.0.0+ (macOS only)
+affects: v2.0.0+ (macOS only). Trial length per BEH-005 applies to v2.4.0+
 ja:
   q: 「Keyless CLI」とは何ですか？ APIキーなしで AI を使えると聞きました。
   a: |
@@ -206,7 +220,7 @@ ja:
       2. CLI 本体を Mac にインストールし、認証を済ませていること。
       3. 設定 > 「ローカルCLI連携（keyless）」の「設置…」で連携スクリプトを設置していること。
     導入手順の全体は SETUP-001 を参照。
-    無料プランでの利用には期限がある（BEH-005 参照）。
+    無料プランのままで使えるのは、お試し期間（7 日・APIキー方式と共通）のあいだだけ（BEH-005 参照）。
     補足: アンテナ機能を Keyless CLI 方式で使えるのは、CLIエンジンに Claude Code を選んでいる場合のみ（Web 検索に対応している CLI が Claude Code のみのため）。それ以外のエンジンではアンテナに APIキーが必要。
 
 en:
@@ -219,8 +233,89 @@ en:
       2. The CLI itself installed and authenticated on your Mac.
       3. The integration script installed via Settings > "Local CLI Integration (keyless)" > "Install…".
     See SETUP-001 for the full walkthrough.
-    On the Free plan this mode is time-limited (see BEH-005).
+    On the Free plan this mode is limited to the trial period (7 days, shared with API Key mode; see BEH-005).
     Note: The Antenna feature works in Keyless CLI mode only when the CLI Engine is set to Claude Code (it is the only supported CLI with web search). With other engines, Antenna requires an API key.
+
+---
+
+### FAQ-007: How to Get an Anthropic API Key
+
+affects: all versions (the key is used in API Key mode)
+ja:
+  q: APIキーはどうやって手に入れますか？ / Claude の Pro・Max・Ultra を契約していれば APIキーは要りませんか？
+  a: |
+    APIキーは、Anthropic の API（アプリから Claude を使うための窓口）を使うための鍵。Claude アプリの契約とは別に用意する。1本のキーを iPhone・iPad・Mac で使える。
+    作り方:
+      1. Claude Console（https://platform.claude.com）でアカウントを作る。
+      2. Billing（お支払い）でクレジットを購入する。API の利用は前払いで、クレジットが無いと AI は動かない。
+      3. API keys（https://platform.claude.com/settings/keys）で「Create key」を押し、表示されたキー（`sk-ant-` で始まる文字列）をすぐにコピーする。キー全体が表示されるのはこのときだけ。
+      4. DeeperAI の設定のキー欄に貼り付ける（場所は FAQ-001）。
+    料金は使った分だけ Anthropic へ支払う。DeeperAI が API の利用料を請求することはない。最新の料金は Anthropic の公式の料金ページを案内する（金額はこの文書では扱わない）。
+    Claude の Pro・Max・Ultra プランについて:
+      ・これらは Claude アプリの定額の契約で、それ自体は APIキーではない。契約していても APIキーは自動では付かない。
+      ・Mac では、APIキーの代わりに Keyless CLI 方式で使える。Claude Code にプランのアカウントでログインし、設定 >「ローカルCLI連携（keyless）」で「設置」する（SETUP-001）。無料の Claude プランでは Claude Code は使えない。
+      ・Anthropic は、Max・Ultra プランには毎月の API クレジットが付くと説明している。受け取るには、Claude の設定 > Billing で Claude Console の組織をつなぐ。つないだ組織で作った APIキーを DeeperAI に入れると、そのクレジットから使われる。詳細は Anthropic の公式の説明（https://support.claude.com/en/articles/17154008-monthly-api-credits-for-max-ultra-and-team-plans）を案内する。
+    アプリ内のヘルプ「API キーの手に入れ方」にも同じ手順がある。
+    Anthropic 側の画面・条件は変わることがある。食い違うときは Anthropic の公式ページを正とするよう案内する。
+
+en:
+  q: How do I get an API key? / If I have Claude Pro, Max or Ultra, do I still need an API key?
+  a: |
+    An API key is what lets an app use Anthropic's API (the gateway apps use to reach Claude). You get it separately from any Claude app subscription. One key works on iPhone, iPad and Mac.
+    How to create one:
+      1. Create an account in the Claude Console (https://platform.claude.com).
+      2. Buy credit under Billing. API usage is prepaid; with no credit, AI does not run.
+      3. Under API keys (https://platform.claude.com/settings/keys), press "Create key" and copy the key (a string starting with `sk-ant-`) right away. The full key is shown only this once.
+      4. Paste it into the key field in DeeperAI's Settings (location: FAQ-001).
+    You pay Anthropic only for what you use. DeeperAI never charges for API usage. For current prices, point the user to Anthropic's official pricing page (this document does not state amounts).
+    About Claude Pro, Max and Ultra plans:
+      - These are flat-rate subscriptions for the Claude app and are not API keys themselves. Subscribing does not give you an API key automatically.
+      - On Mac, you can use Keyless CLI mode instead of an API key: sign in to Claude Code with your plan account, then press "Install" under Settings > "Local CLI Integration (keyless)" (SETUP-001). Claude Code is not available on the free Claude plan.
+      - Anthropic states that Max and Ultra plans include monthly API credits. To receive them, link a Claude Console organization under Settings > Billing in Claude. An API key created in that linked organization draws from those credits when used in DeeperAI. Point the user to Anthropic's official article (https://support.claude.com/en/articles/17154008-monthly-api-credits-for-max-ultra-and-team-plans) for details.
+    The same steps are in the in-app Help under "How to Get an API Key".
+    Anthropic's screens and terms can change. If anything differs, treat Anthropic's official pages as authoritative.
+
+---
+
+### FAQ-008: The Monthly Plan / Token Packs Are Gone (Former Purchasers, Refunds)
+
+affects: v2.4.0+
+ja:
+  q: 月額プランやトークンパックはどうなりましたか？ / 以前買ったものはどうなりますか？ / 返金できますか？
+  a: |
+    アプリが用意した APIキーで AI を使う方式（月額プラン・トークンパックを含む）は終了した。用意していたキーが第三者に不正に使われたため。月額プランとトークンパックの販売も終了している。トークンパックの残りは使えなくなった。
+    月額プランまたはトークンパックを購入したことがある人には、お詫びとして買い切りと同じ権利が無償で付いている。操作は要らない（購入の履歴から自動で判定される）。該当する人には、アプリ内にこの件のお知らせが表示される。
+    これからは、ご自分の Anthropic の APIキーを設定すれば AI を使える（FAQ-001 / FAQ-007）。Mac では Keyless CLI 方式も使える。
+    月額プランやトークンパックの返金は Apple に申請できる。https://reportaproblem.apple.com を開き、該当の購入を選んで申請する。DeeperAI の開発者が直接返金することはできないので、Apple への申請を案内する。
+    権利が付いていないように見えるときは、設定のプラン欄で「購入を復元」を試し、同じ Apple ID でサインインしているかを確認する。
+
+en:
+  q: What happened to the Monthly plan and token packs? / What about what I already bought? / Can I get a refund?
+  a: |
+    The option to use AI with an API key supplied by the app (including the Monthly plan and token packs) has ended, because that key was used without authorization by a third party. The Monthly plan and token packs are no longer sold. Any remaining token pack balance can no longer be used.
+    Everyone who has ever bought the Monthly plan or a token pack has been given the same rights as the One-time purchase, free of charge, as an apology. No action is needed (it is determined automatically from purchase history). Eligible users see an in-app notice about this.
+    From now on, AI works once you set your own Anthropic API key (FAQ-001 / FAQ-007). On Mac, Keyless CLI mode is also available.
+    Refunds for the Monthly plan or token packs can be requested from Apple: open https://reportaproblem.apple.com, choose the purchase, and submit a request. The DeeperAI developer cannot issue refunds directly, so direct the user to Apple.
+    If the rights do not seem to be applied, try "Restore Purchase" in the plan section of Settings and confirm the user is signed in with the same Apple ID.
+
+---
+
+### FAQ-009: In-App Announcements
+
+affects: v2.4.0+
+ja:
+  q: アプリに出る「お知らせ」は何ですか？ / 閉じたお知らせをもう一度読みたい。
+  a: |
+    開発者からの重要な知らせ（提供方式の変更など）を、アプリの更新を待たずに表示する機能。画面上部のバナーで出て、押すと全文を読める。閉じたバナーは再表示されない。
+    閉じたお知らせや掲載が終わったお知らせは、設定 >「お知らせ」の一覧で読める。
+    同じ一覧の「新しいお知らせを通知で受け取る」をオンにすると、新しいお知らせを通知で受け取れる（iCloud へのサインインと通知の許可が必要）。
+
+en:
+  q: What are the "Announcements" shown in the app? / I want to read a dismissed announcement again.
+  a: |
+    A way for the developer to show important notices (such as changes to how AI is provided) without waiting for an app update. Announcements appear as a banner at the top of the screen; tap or click it to read the full text. A dismissed banner does not come back.
+    Dismissed and expired announcements can still be read in the list under Settings > "Announcements".
+    Turn on "Get notified of new announcements" in that list to get a notification for each new announcement (requires iCloud sign-in and notification permission).
 
 ---
 
@@ -266,63 +361,104 @@ affects: all versions
 status: ended (2026-07-01)
 ja:
   description: |
-    ローンチキャンペーン（登録ユーザーへ提供APIキーを自動付与する施策）は 2026-07-01 に終了している。新規の付与は行われず、提供キーによる実行もできない。
-    v2.0.0 ではキャンペーン機能そのものが無効化され、関連する UI（オンボーディングの「キャンペーンに参加する」、設定画面の登録導線、告知バナー）は表示されない。
+    ローンチキャンペーン（登録ユーザーへ提供APIキーを自動付与する施策）は 2026-07-01 に終了している。新規の付与は行われず、提供キーによる実行もできない。関連する UI は表示されない。
     ユーザーがキャンペーンについて尋ねた場合は「終了済み」と案内し、現在の選択肢（FAQ-001 の APIキー方式 / Keyless CLI 方式、および BEH-004 のプラン）へ誘導すること。キャンペーンへの参加方法を案内してはならない。
-    参考（APIキーの優先順位）: 自分で設定したキーが常に優先される。
 
 en:
   description: |
-    The launch campaign (which auto-granted a provided API key to registered users) ended on 2026-07-01. No new keys are granted and provided keys can no longer be used.
-    In v2.0.0 the campaign feature is disabled outright, so the related UI (the "Join Campaign" toggle in onboarding, the registration entry point in Settings, and the announcement banner) is not shown.
+    The launch campaign (which auto-granted a provided API key to registered users) ended on 2026-07-01. No new keys are granted, provided keys can no longer be used, and the related UI is not shown.
     If a user asks about the campaign, state that it has ended and direct them to the current options (API Key mode / Keyless CLI mode in FAQ-001, and the plans in BEH-004). Do not give instructions for joining the campaign.
-    For reference, in the API key priority order a user-configured key always takes precedence.
 
 ---
 
-### BEH-004: Plans and Token Usage Limits
+### BEH-004: Plans
 
-affects: v1.5.0+
+affects: v2.4.0+
 ja:
   description: |
-    プランは3種類。
-    ・無料プラン: ツリー機能は制限なし。AI 機能は体験枠 25,000 トークンまで（全デバイス合算の累計・入力＋出力合算）。使い切ると AI 機能が停止する（ツリー機能はそのまま使える）。
-    ・月額プラン: AI 利用量は 1,000,000 トークン/月。毎月リセットされる。APIキーの設定は不要（アプリ側のキーが自動で使われる）。
-    ・買い切りプラン: アプリ側のトークン上限なし。ただし AI の利用料金は含まれないため、自分の Anthropic APIキー（従量課金）か、macOS ではローカル CLI の契約が別途必要。
-    上限に達すると「利用上限に達しました」と表示され、チャット・アンテナ機能が使用不可になる。
-    使用量はアプリ内の設定画面または状態バナー（AI利用状況）で確認できる。
-    価格は App Store 側の表示が正本のため、この文書では扱わない。金額を尋ねられたらアプリ内のプラン画面か App Store を確認するよう案内すること。
+    プランは2つ。どちらでもツリー機能（テーマの作成・編集・整理）は制限なく使える。違うのは AI 機能だけ。
+    ・無料: 最初に AI が答えた日から 7 日間、AI 機能を試せる（詳細は BEH-005）。期間が終わると AI 機能は止まる。ツリー機能はそのまま使える。
+    ・買い切り: 一度の支払いでアプリのライセンスを得る。お試し期間のあとも AI 機能を使える。アプリ側のトークン上限はない。
+    どちらのプランでも、AI の利用料金は含まれない。AI はご自分の Anthropic APIキー（Mac では Keyless CLI 方式も）で動き、利用料はユーザーが Anthropic（または CLI ツールの契約先）へ直接支払う（FAQ-001 / FAQ-007）。
+    月額プラン・トークンパックは終了した（FAQ-008）。新しく買うことはできない。
+    購入方法 — macOS: ヘルプメニュー >「アップグレード…」。iOS: 画面上部のクラウンアイコン、または設定のプランセクション。別のデバイスで購入済みの場合は、同じ画面の「購入を復元」で復元できる。
+    今のプランは設定のプラン欄（クラウンアイコンの色。緑＝買い切り、標準色＝無料）で確認できる。無料のときはお試しの残り日数もそこに出る。
+    価格は App Store 側の表示が正本のため、この文書では扱わない。金額を尋ねられたらアプリ内の購入画面か App Store を確認するよう案内すること。
 
 en:
   description: |
-    There are three plans:
-    - Free: Tree features are unlimited. AI features are capped at a 25,000-token trial allowance (cumulative across all devices; input + output combined). Once exhausted, AI features stop while tree features keep working.
-    - Monthly: 1,000,000 tokens per month, reset monthly. No API key setup required (the app supplies one).
-    - One-time (lifetime): No app-side token cap, but AI usage costs are not included — it requires your own Anthropic API key (pay-as-you-go), or on macOS a local CLI subscription.
-    When a limit is reached, "Usage limit reached" is shown and the Chat and Antenna features are disabled.
-    Usage can be checked in the Settings screen or the status banner within the app.
-    Prices are authoritative on the App Store listing and are intentionally not stated here. If asked about pricing, direct the user to the in-app plan screen or the App Store.
+    There are two plans. Both include unlimited tree features (creating, editing and organizing themes). They differ only in AI features.
+    - Free: AI features can be tried for 7 days from the first day AI answers you (details in BEH-005). When the period ends, AI features stop; tree features keep working.
+    - One-time (lifetime): A single payment for an app license. AI features keep working after the trial, with no app-side token cap.
+    Neither plan includes AI usage costs. AI runs on your own Anthropic API key (on Mac, Keyless CLI mode as well), and the user pays Anthropic (or their CLI tool provider) directly (FAQ-001 / FAQ-007).
+    The Monthly plan and token packs have ended (FAQ-008) and cannot be bought.
+    How to buy — macOS: Help menu > "Upgrade…". iOS: the crown icon at the top of the screen, or the plan section in Settings. If already bought on another device, use "Restore Purchase" on the same screen.
+    The current plan is shown in the plan section of Settings (crown icon color: green = One-time, default color = Free). On Free, the remaining trial days are shown there too.
+    Prices are authoritative on the App Store listing and are intentionally not stated here. If asked about pricing, direct the user to the in-app purchase screen or the App Store.
 
 ---
 
-### BEH-005: Keyless CLI Trial Period (30 Days)
+### BEH-005: AI Trial Period (7 Days)
 
-affects: v2.0.0+ (macOS only)
+affects: v2.4.0+
 ja:
   description: |
-    無料プランで Keyless CLI 方式を使えるのは、利用開始から 30 日間まで。
-    起点は「初めて DeeperAI が試用状態を記録した時点」で、実質的にはアプリのオンボーディング完走時になる。v1.5 から v2.0 へアップデートした場合も、v1.5 には本機構が無いためアップデート後の初回起動が起点となり 30 日を満額で受け取る。
-    残り 7 日以下になると画面に「お試し残り N 日」の表示が出る。
-    期限を過ぎると、実行モードは自動的に Anthropic API Key 方式へ切り替わり、「Keyless CLI の無料お試し期間が終了しました」という案内が表示される。以降 Keyless CLI を使うには月額プランまたは買い切りプランへの登録が必要（登録すると選択済みの Keyless CLI へ自動的に戻る）。
-    注意: 月額・買い切り・キャンペーン等でプラン加入中（壁の対象外）の期間も 30 日のタイマーは進む。したがって月額プランを解約した時点で 30 日を過ぎていれば、猶予なく期限切れの状態になる。
+    無料プランで AI 機能を使えるのは、最初に AI が答えた日から 7 日間。
+    ・APIキー方式と Keyless CLI 方式で共通の1回分。どちらで始めても同じ期間を使う。
+    ・1つの Apple ID で、iPhone・iPad と Mac を合わせて1回分（iCloud で共有される）。
+    ・アプリを入れただけでは始まらない。まだ AI を使っていない人は、設定のプラン欄に「お試し：まだ始まっていません」と出る。
+    ・残り日数は、設定のプラン欄（「お試し：残り N 日」）と画面上部のお試しバッジで確認できる。残り 2 日になるとバッジがオレンジになる。
+    ・期限の 2 日前と当日に、アプリ内でお知らせが出る。
+    ・期限を過ぎると、APIキー方式でも Keyless CLI 方式でも AI 機能は使えなくなる（方式が自動で切り替わることはない）。ツリー機能はそのまま使える。続けるには買い切り版を購入する。購入すると、選択中の方式のままで使えるようになる。
+    以前の版から使っている人:
+    ・以前の版の Keyless CLI お試し（30 日）の途中にいる人は、その 30 日をそのまま使える。
+    ・以前の版でお試しの記録が付いていて、すでに 30 日を過ぎている人は、次に AI が答えた日からもう一度 7 日間使える（1回だけ）。
+    以前の版の「無料枠 25,000 トークン」「Keyless 30 日で APIキー方式へ自動切り替え」は v2.4.0 で廃止された。
 
 en:
   description: |
-    On the Free plan, Keyless CLI mode is available for 30 days from when it starts being tracked.
-    The start point is the first time DeeperAI records the trial state — in practice, when the user finishes onboarding. Users upgrading from v1.5 to v2.0 also get the full 30 days, because v1.5 has no such mechanism and the first launch after upgrading becomes the start point.
-    When 7 or fewer days remain, a "N days left in trial" indicator appears.
-    Once the period expires, the execution mode automatically falls back to Anthropic API Key mode and the app explains that the free Keyless CLI trial has ended. Continuing to use Keyless CLI requires a Monthly or One-time plan; after subscribing, the app automatically returns to the previously selected Keyless CLI mode.
-    Note: The 30-day timer keeps running even while the user is on a paid plan (i.e. exempt from the limit). So if a Monthly subscription is cancelled after more than 30 days, the trial is already expired with no grace period.
+    On the Free plan, AI features can be used for 7 days from the first day AI answers you.
+    - It is one shared trial for API Key mode and Keyless CLI mode. Whichever you start with uses the same period.
+    - One trial per Apple ID across iPhone, iPad and Mac combined (shared through iCloud).
+    - Installing the app does not start it. Users who have not used AI yet see "Trial: not started yet" in the plan section of Settings.
+    - The remaining days are shown in the plan section of Settings ("Trial: N day(s) left") and in the trial badge at the top of the screen. The badge turns orange with 2 days left.
+    - The app shows an in-app notice 2 days before the end and on the last day.
+    - After the period ends, AI features stop in both API Key mode and Keyless CLI mode (the mode is not switched automatically). Tree features keep working. To continue, buy the One-time purchase; after purchase, AI works again in the mode you already selected.
+    Users coming from earlier versions:
+    - Users partway through the earlier Keyless CLI trial (30 days) keep those 30 days.
+    - Users whose earlier trial record is already more than 30 days old get one more 7-day period starting from the next day AI answers them (once only).
+    The earlier "25,000-token free allowance" and "automatic switch to API Key mode after the 30-day Keyless trial" were removed in v2.4.0.
+
+---
+
+### BEH-006: What Works on v2.3.x and Earlier (After the Supplied Key Was Disabled)
+
+affects: v2.3.x and earlier (use when no "Current app:" line is given)
+ja:
+  description: |
+    2026-12-08 に、アプリが用意していた APIキーを止めた（第三者に不正に使われたため）。同じ日に月額プランとトークンパックの販売も終了した。v2.3.x 以前の版では、このキーに頼っていたものが動かなくなっている。
+    ・無料プランと月額プランの人: 設定の AI 実行モードで「Anthropic API Key」を選んでいると、キーの欄の代わりに「提供済み」と出るが、そのキーは止まっているので AI は答えない。v2.3.x 以前では、この人たちは自分のキーを入力できない。
+    ・買い切りの人: 設定に自分の Anthropic APIキーを入れれば AI を使える（FAQ-007）。ただしトークンパックの残りがある間は、止まったキーの方が使われるので AI が答えない。
+    ・Mac の Keyless CLI 方式（v2.0.0 以降）は今も使える。APIキーは要らない（SETUP-001 / FAQ-006）。無料プランでは使い始めてから 30 日まで。30 日を過ぎると AI 実行モードが APIキー方式へ自動で切り替わり、上の理由で AI は答えなくなる。月額（契約が続いている間）・買い切りの人は期限なく使える。
+    ・iPhone / iPad には Keyless CLI 方式が無いので、v2.3.x 以前で AI を使えるのは、自分のキーを入れた買い切りの人だけ。
+    案内のしかた:
+    ・次のアップデート（v2.4.0）で、誰でも自分の APIキーを入力できるようになる。App Store にアップデートが出たら更新するよう案内する。v2.4.0 では、無料プランで AI を 7 日間試せる（BEH-005）。
+    ・月額プランかトークンパックを買ったことがある人には、v2.4.0 で買い切りと同じ権利が無償で付く（FAQ-008）。返金は今でも Apple に申請できる（https://reportaproblem.apple.com）。
+    ・それまでの間に使いたい人は、Mac なら Keyless CLI 方式、買い切りの人なら自分のキーを使う方法を案内する。
+    ・「無料枠 25,000 トークン」「月額は APIキー不要」は、もう使えないものとして扱う。今も使えるように案内してはならない。
+
+en:
+  description: |
+    On 2026-12-08 the API key the app used to supply was disabled (it was used without authorization by a third party). The Monthly plan and token packs stopped being sold the same day. On v2.3.x and earlier, anything that relied on that key no longer works.
+    - Free and Monthly users: with "Anthropic API Key" selected under Settings > AI Execution Mode, the app shows "provided" instead of a key field, but that key is disabled, so AI does not answer. On v2.3.x and earlier these users cannot enter their own key.
+    - One-time purchasers: AI works once they enter their own Anthropic API key in Settings (FAQ-007). However, while a token pack balance remains, the disabled key is used instead and AI does not answer.
+    - Keyless CLI mode on Mac (v2.0.0+) still works and needs no API key (SETUP-001 / FAQ-006). On the Free plan it is limited to 30 days from first use; after that the AI Execution Mode switches to API Key mode automatically, and AI stops answering for the reason above. Monthly (while the subscription is active) and One-time users can keep using it with no time limit.
+    - iPhone / iPad have no Keyless CLI mode, so on v2.3.x and earlier only One-time purchasers who entered their own key can use AI there.
+    How to guide the user:
+    - The next update (v2.4.0) lets everyone enter their own API key. Suggest updating once the update appears on the App Store. In v2.4.0 the Free plan includes a 7-day AI trial (BEH-005).
+    - Anyone who has bought the Monthly plan or a token pack gets the same rights as the One-time purchase, free, in v2.4.0 (FAQ-008). Refunds can be requested from Apple now (https://reportaproblem.apple.com).
+    - Until then, suggest Keyless CLI mode on Mac, or, for One-time purchasers, their own key.
+    - Treat the "25,000-token free allowance" and "Monthly needs no API key" as no longer available. Never present them as working.
 
 ---
 
@@ -331,7 +467,7 @@ en:
 ### SETUP-001: Installing Claude Code CLI (for Keyless CLI mode, macOS)
 
 affects: v2.0.0+ (macOS only)
-prerequisite: A paid Claude plan (Pro or Max) or another qualifying Claude Code entitlement. A free claude.ai account cannot use Claude Code.
+prerequisite: A paid Claude plan (Pro, Max or Ultra) or another qualifying Claude Code entitlement. A free claude.ai account cannot use Claude Code.
 related: FAQ-006, BEH-005
 
 ja:
@@ -353,11 +489,11 @@ ja:
       更新: Homebrew 版は自動更新されないため、更新は `brew upgrade --cask claude-code` を実行する。
 
     【Step 3】Claude Code を認証する
-      ターミナルで `claude` を実行する。初回はブラウザが開くので、Claude のアカウント（Pro / Max などの有料プラン）でログインし、表示される指示に従って認可する。
+      ターミナルで `claude` を実行する。初回はブラウザが開くので、Claude のアカウント（Pro / Max / Ultra などの有料プラン）でログインし、表示される指示に従って認可する。
       認証が済むと以降はターミナルから `claude` がそのまま使える。ここまでが DeeperAI 側の前提条件になる。
 
     【Step 4】DeeperAI 側で Keyless CLI を有効にする
-      1. DeeperAI を起動し、メニューバー > DeeperAI > 設定 を開く。
+      1. DeeperAI を起動し、メニューバー > DeeperAI > 設定 を開き、「AI 設定」タブを選ぶ。
       2. 「AI 実行モード」で「Keyless CLI」を選ぶ。
       3. 「ローカルCLI連携（keyless）」の「設置…」ボタンを押す。表示されるパネルで、指定されたフォルダへの書き込みを「許可」する（保存場所は固定なので、他の場所を選ぶ必要はない）。状態表示が「設置済み」になれば成功。
       4. 「CLIエンジン」で Claude Code を選ぶ。
@@ -388,11 +524,11 @@ en:
       Updating: the Homebrew build does not self-update. Run `brew upgrade --cask claude-code` to update.
 
     [Step 3] Authenticate Claude Code
-      Run `claude` in Terminal. On first run a browser opens; sign in with your Claude account (a paid plan such as Pro or Max) and approve the request shown.
+      Run `claude` in Terminal. On first run a browser opens; sign in with your Claude account (a paid plan such as Pro, Max or Ultra) and approve the request shown.
       Once authenticated, `claude` works directly from Terminal. This is the prerequisite DeeperAI depends on.
 
     [Step 4] Enable Keyless CLI in DeeperAI
-      1. Launch DeeperAI and open menu bar > DeeperAI > Settings.
+      1. Launch DeeperAI and open menu bar > DeeperAI > Settings, then the "AI Settings" tab.
       2. Under "AI Execution Mode", choose "Keyless CLI".
       3. Press the "Install…" button under "Local CLI Integration (keyless)". In the panel that appears, grant write access to the folder shown (the location is fixed — there is no need to pick a different one). The status should change to "Installed".
       4. Under "CLI Engine", select Claude Code.
