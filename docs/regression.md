@@ -1,6 +1,8 @@
 # ironasam43 回帰確認
 
-## 手段: GitHub Pages で公開中のページが HTTP 200 を返すことを curl で確認する
+手段: curl で GitHub Pages の公開ページ（deeperai/support・deeperai/mcp・legal/eula）が HTTP 200 を返すことを確認する
+
+## 手順
 
 ```sh
 bash -c '
