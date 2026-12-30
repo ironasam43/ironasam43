@@ -1,6 +1,6 @@
 # handoff.md（ironasam43）
 
-最終更新：2026-12-30 **deeperai/mcp.md 公開・HQ 検収合格（accepted）**
+最終更新：2026-12-30 セッション終了
 
 ---
 
